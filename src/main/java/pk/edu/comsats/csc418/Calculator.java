@@ -2,6 +2,10 @@ package pk.edu.comsats.csc418;
 
 public class Calculator {
 
+    public int score(int x) {
+        return 2 * x + 11;
+    }
+
     public int add(int a, int b) {
         return a + b;
     }
