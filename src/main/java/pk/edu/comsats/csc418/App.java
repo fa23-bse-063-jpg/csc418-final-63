@@ -28,7 +28,17 @@ public class App {
         server.createContext("/multiply", ex -> calc(ex, "multiply"));
         server.createContext("/divide", ex -> calc(ex, "divide"));
         server.createContext("/metrics", App::metrics);
-        // TODO (R1): add the /score endpoint with your personal formula
+
+        server.createContext("/score", ex -> {
+            try {
+                Map<String, String> q = query(ex.getRequestURI().getRawQuery());
+                int x = Integer.parseInt(q.get("x"));
+                int result = CALC.score(x);
+                send(ex, "/score", 200, result + "\n");
+            } catch (NumberFormatException e) {
+                send(ex, "/score", 400, "Error: x must be an integer\n");
+            }
+        });
 
         server.start();
         System.out.println("ShopCalc running on port 8080");
