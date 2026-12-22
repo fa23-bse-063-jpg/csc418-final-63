@@ -1,5 +1,6 @@
-
 FROM amazoncorretto:17-alpine
+
+LABEL app="shopcalc-63"
 
 WORKDIR /app
 
