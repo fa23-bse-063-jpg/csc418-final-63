@@ -16,7 +16,7 @@ pipeline {
         CONTAINER_NAME = 'shopcalc-63'
         REG_NO = 'FA23-BSE-063'
         APP_PORT = '8063'
-        JAVA_HOME = '/usr/lib/jvm/java-17-amazon-corretto'
+        JAVA_HOME = '/usr/lib/jvm/java-17-amazon-corretto.x86_64'
         PATH = "${JAVA_HOME}/bin:${env.PATH}"
     }
 
